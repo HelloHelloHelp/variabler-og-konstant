@@ -4,7 +4,7 @@ using System.Text;
 
 namespace variabler_og_konstant
 {
-    internal class DTO
+    public class DTO
     {
         public int Alder { get; set; }
         public int ÅrKrav { get; set; }
@@ -19,4 +19,7 @@ namespace variabler_og_konstant
            return new DTO { Alder = alder, ÅrKrav = årKrav };
         }
     }
+
 }
+
+
