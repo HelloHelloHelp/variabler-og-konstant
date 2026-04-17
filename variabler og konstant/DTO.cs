@@ -1,22 +1,50 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace variabler_og_konstant
 {
+
     public class DTO
     {
-        public int Alder { get; set; }
-        public int ÅrKrav { get; set; }
-        public int Pensionsalder { get; set; } = 70;
-        public int ÅrKvarPension { get; set; }
+        private const int five = 5;
+        public string Besked1 { get; set; }
+        public string Besked2 { get; set; }
+        public string Besked3 { get; set; }
+        public string Besked4 { get; set; }
+
         public static DTO Result(DateOnly dateOnly)
         {
-            int pensionalder = 70;
-            int alder = DateTime.Now.Year - dateOnly.Year;
-            int årKrav = pensionalder - alder;
+            var ar = new AR(dateOnly);
+            var alder = ar.Alder;
+            var par = PAR.LoadFromFile();
+            var pensionsalder = par.PensionsAlder;
+            var årKrav = pensionsalder - alder;
 
-           return new DTO { Alder = alder, ÅrKrav = årKrav };
+
+            if (årKrav < five)
+            {
+                return new DTO
+                {
+
+                    Besked1 = $"Du er {alder} år gammel.",
+                    Besked2 = $"Pensionsalderen er {pensionsalder}.",
+                    Besked3 = $"Du har {årKrav} år til pension.",
+                    Besked4 = "Du skal tjekke din pensionsopsparing.",
+                };
+            }
+            else
+            {
+               
+                return new DTO { 
+                    Besked1 = $"Du er {alder} år gammel.",
+                    Besked2 = $"Pensionsalderen er {pensionsalder}.",
+                    Besked3 = $"Du har {årKrav} år til pension.",
+                   
+                };
+            }
         }
     }
 

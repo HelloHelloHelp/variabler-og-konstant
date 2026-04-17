@@ -1,50 +1,24 @@
 ﻿using variabler_og_konstant;
 
-Console.WriteLine("Skriv din fødselsdato(som 10.1.2001): ");  
-DateOnly dateOnly = DateOnly.Parse(Console.ReadLine());
+Console.WriteLine("Skriv din fødselsdato (som 10.1.2001):");
+var input = Console.ReadLine();
+if (!DateOnly.TryParse(input, out var dateOnly))
+{
+    Console.WriteLine("Ugyldig dato. Brug formatet dag.måned.år (fx 10.1.2001).");
+    return;
+}
 
-/*DTO result = DTO.Result(dateOnly);
-Console.WriteLine("Du er " + result.Alder + " år gammel.");
-Console.WriteLine("Pensionsalderen er: " + result.Pensionsalder);
+DTO result = DTO.Result(dateOnly);
+Console.WriteLine(result.Besked1);
+Console.WriteLine(result.Besked2);
+Console.WriteLine(result.Besked3);
+Console.WriteLine(result.Besked4);
 
-if (result.ÅrKrav < 5 && result.ÅrKrav != result.Pensionsalder)
-{
-    Console.WriteLine("Du har " + result.ÅrKrav + " år til pension.");
-    Console.WriteLine("Du skal tjekke din pension opsparing");
+/*A a = A.Beregn(dateOnly);
 
-}
-else if(result.ÅrKrav >= result.Pensionsalder)
-{
-    Console.WriteLine("Du er " + result.Alder + " år gammel, og du kan gå på pension.");
-}
-else if (result.ÅrKrav < 0)
-{
-    Console.WriteLine("Du er allerede over alderen og kan gå på pension.");
-}
-else 
-{
-    Console.WriteLine("Du har " + result.ÅrKrav + " år til pension.");
-}*/
+Console.WriteLine(a.Besked1);
+Console.WriteLine(a.Besked2);
+Console.WriteLine(a.Besked3);
+Console.WriteLine(a.Besked4);*/
 
-A a = A.Beregn(dateOnly);
 
-Console.WriteLine("Du er " + a.Alder + " år gammel.");
-Console.WriteLine("Pensionsalderen er: " + a.Pensionsalder);
-if (a.ÅrKrav < 5 && a.ÅrKrav >= 0)
-{
-    Console.WriteLine("Du har " + a.ÅrKrav + " år til pension.");
-    Console.WriteLine("Du skal tjekke din pensionsopsparing.");
-}
-else if (a.ÅrKrav == 0)
-{
-    Console.WriteLine("Du er " + a.Alder + " år gammel, og du kan gå på pension.");
-}
-else if (a.ÅrKrav < 0)
-{
-    Console.WriteLine("Du er allerede over alderen og kan gå på pension.");
-}
-else
-{
-    Console.WriteLine("Du har " + a.ÅrKrav + " år til pension.");
-}
-    
